@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Input + Card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+    <main
+      class="w-full max-w-sm bg-white rounded-2xl shadow-md p-6 flex flex-col gap-4"
+    >
+      <form action="/submit" method="post" class="flex flex-col gap-3">
+        <input
+          type="text"
+          name="title"
+          placeholder="Enter title"
+          class="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-400 outline-none"
+          required
+        />
+        <textarea
+          name="detail"
+          placeholder="Enter description"
+          class="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-400 outline-none"
+          required
+        ></textarea>
+        <button
+          class="bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition"
+        >
+          Submit
+        </button>
+      </form>
+
+      <!-- Card (shows all saved files) -->
+      <div class="bg-gray-50 p-4 rounded-xl shadow-sm border border-gray-200">
+        <h2 class="text-lg font-semibold text-gray-800">Saved Files</h2>
+        <ul class="list-disc list-inside text-sm text-gray-600 mt-2">
+          <% if (files.length === 0) { %>
+            <li>No files yet</li>
+          <% } else { %>
+            <% files.forEach(file => { %>
+              <li><%= file %></li>
+            <% }) %>
+          <% } %>
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>
